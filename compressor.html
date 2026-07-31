@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPicConvert - Free Online Image Size Compressor</title>
+    <meta name="description" content="Reduce image file size dramatically with custom quality and resolution settings online for free.">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-indigo-600 selection:text-white">
+
+    <header class="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 py-4 px-6 sm:px-10 flex flex-col sm:flex-row justify-between items-center shadow-xs gap-4 sticky top-0 z-50">
+        <a href="index.html" class="flex items-center space-x-3 group">
+            <span class="bg-indigo-600 text-white p-2.5 rounded-2xl font-extrabold text-lg leading-none shadow-md shadow-indigo-200 group-hover:scale-105 transition-transform">QP</span>
+            <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">QuickPic<span class="text-indigo-600">Convert</span></h1>
+        </a>
+        <nav class="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 text-sm font-semibold">
+            <a href="index.html" class="px-4 py-2.5 rounded-2xl text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition">Converter</a>
+            <a href="compressor.html" class="px-4 py-2.5 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-100 transition">Compressor</a>
+            <a href="about.html" class="px-4 py-2.5 rounded-2xl text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition">About Us</a>
+            <a href="privacy.html" class="px-4 py-2.5 rounded-2xl text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition">Privacy Policy</a>
+            <a href="contact.html" class="px-4 py-2.5 rounded-2xl text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition">Contact</a>
+        </nav>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-12 flex-grow w-full">
+        <div class="text-center mb-10">
+            <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3 inline-block">Advanced Compression Controls</span>
+            <h2 class="text-4xl font-black text-slate-900 tracking-tight mb-3">Image Size Compressor</h2>
+            <p class="text-slate-500 text-base max-w-lg mx-auto">Customize quality and resolution to reduce file size effectively.</p>
+        </div>
+
+        <!-- Dropzone -->
+        <div id="comp-drop-zone" class="border-2 border-dashed border-indigo-200 bg-white/80 backdrop-blur-sm rounded-3xl p-10 sm:p-14 text-center cursor-pointer hover:border-indigo-600 hover:bg-indigo-50/30 transition-all shadow-xl shadow-indigo-100/50 group">
+            <!-- File input embedded cleanly inside dropzone -->
+            <input type="file" id="comp-file-input" accept="image/*" class="hidden">
+            <div class="flex flex-col items-center pointer-events-none">
+                <div class="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-inner">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                </div>
+                <p class="font-bold text-slate-700 text-lg mb-1.5">Drag & drop your image here, or <span class="text-indigo-600 underline underline-offset-4">browse</span></p>
+                <p class="text-xs text-slate-400 font-medium">Reduces weight while maintaining visual clarity</p>
+            </div>
+        </div>
+
+        <!-- Control Panel (Initially Hidden) -->
+        <div id="comp-control-panel" class="hidden mt-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100 space-y-6">
+            <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                <div class="flex items-center space-x-4 overflow-hidden">
+                    <div id="comp-preview-thumb" class="w-12 h-12 bg-slate-100 rounded-2xl overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-bold text-slate-500 shadow-inner">IMG</div>
+                    <div class="truncate">
+                        <p id="comp-file-name" class="text-sm font-bold text-slate-800 truncate">filename.jpg</p>
+                        <p id="comp-file-size" class="text-xs text-slate-400 font-medium">Original: 0 KB</p>
+                    </div>
+                </div>
+                <button id="comp-remove-file" type="button" class="text-xs text-rose-500 hover:text-rose-700 font-bold px-3 py-1.5 rounded-xl hover:bg-rose-50 transition cursor-pointer">Remove</button>
+            </div>
+
+            <!-- Quality Slider -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Compression Quality</label>
+                    <span id="quality-val" class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">80%</span>
+                </div>
+                <input type="range" id="quality-slider" min="10" max="95" value="80" class="w-full accent-indigo-600 cursor-pointer">
+            </div>
+
+            <!-- Resolution Scale Slider -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Resolution Scale (Dimensions)</label>
+                    <span id="scale-val" class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">100%</span>
+                </div>
+                <input type="range" id="scale-slider" min="20" max="100" value="100" class="w-full accent-indigo-600 cursor-pointer">
+            </div>
+
+            <!-- Size Comparison Box -->
+            <div class="bg-indigo-50/60 border border-indigo-100/60 rounded-2xl p-4.5 flex justify-between items-center text-sm">
+                <span class="text-slate-600 font-semibold">New Estimated Size:</span>
+                <span id="comp-new-size" class="font-bold text-indigo-700">Calculating...</span>
+            </div>
+
+            <button id="compress-btn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl transition shadow-lg shadow-indigo-200 cursor-pointer">
+                Download Compressed Image
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-100 py-6 text-center text-xs font-medium text-slate-400">
+        <p>&copy; 2026 QuickPicConvert. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const compDropZone = document.getElementById('comp-drop-zone');
+        const compFileInput = document.getElementById('comp-file-input');
+        const compControlPanel = document.getElementById('comp-control-panel');
+        const compFileName = document.getElementById('comp-file-name');
+        const compFileSize = document.getElementById('comp-file-size');
+        const compPreviewThumb = document.getElementById('comp-preview-thumb');
+        const compNewSize = document.getElementById('comp-new-size');
+        const compRemoveFile = document.getElementById('comp-remove-file');
+        const compressBtn = document.getElementById('compress-btn');
+        const qualitySlider = document.getElementById('quality-slider');
+        const qualityVal = document.getElementById('quality-val');
+        const scaleSlider = document.getElementById('scale-slider');
+        const scaleVal = document.getElementById('scale-val');
+
+        let compFile = null;
+        let originalImageObj = null;
+        let compressedBlobUrl = null;
+
+        // Trigger file input cleanly on click
+        compDropZone.addEventListener('click', (e) => {
+            compFileInput.click();
+        });
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            compDropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            compDropZone.addEventListener(eventName, () => {
+                compDropZone.classList.add('border-indigo-600', 'bg-indigo-50/40');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            compDropZone.addEventListener(eventName, () => {
+                compDropZone.classList.remove('border-indigo-600', 'bg-indigo-50/40');
+            }, false);
+        });
+
+        // Handle Dropped Files
+        compDropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files && files.length > 0) {
+                handleCompFile(files[0]);
+            }
+        }, false);
+
+        // Handle Selected Files via Browse
+        compFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleCompFile(e.target.files[0]);
+            }
+        });
+
+        function handleCompFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload a valid image file.');
+                return;
+            }
+            compFile = file;
+            compFileName.textContent = file.name;
+            compFileSize.textContent = `Original: ${(file.size / 1024).toFixed(1)} KB`;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                compPreviewThumb.innerHTML = `<img src="${event.target.result}" class="w-full h-full object-cover">`;
+                
+                const img = new Image();
+                img.onload = function() {
+                    originalImageObj = img;
+                    qualitySlider.value = 80;
+                    qualityVal.textContent = '80%';
+                    scaleSlider.value = 100;
+                    scaleVal.textContent = '100%';
+                    processCompression();
+                };
+                img.src = event.target.result;
+            }
+            reader.readAsDataURL(file);
+
+            compDropZone.classList.add('hidden');
+            compControlPanel.classList.remove('hidden');
+        }
+
+        qualitySlider.addEventListener('input', (e) => {
+            qualityVal.textContent = e.target.value + '%';
+            if (originalImageObj) processCompression();
+        });
+
+        scaleSlider.addEventListener('input', (e) => {
+            scaleVal.textContent = e.target.value + '%';
+            if (originalImageObj) processCompression();
+        });
+
+        function processCompression() {
+            if (!originalImageObj || !compFile) return;
+
+            const quality = parseInt(qualitySlider.value) / 100;
+            const scale = parseInt(scaleSlider.value) / 100;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(originalImageObj.width * scale));
+            canvas.height = Math.max(1, Math.round(originalImageObj.height * scale));
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(originalImageObj, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob((blob) => {
+                let finalBlob = blob || compFile;
+
+                if (finalBlob.size >= compFile.size) {
+                    finalBlob = compFile; 
+                }
+
+                if (compressedBlobUrl) URL.revokeObjectURL(compressedBlobUrl);
+                compressedBlobUrl = URL.createObjectURL(finalBlob);
+
+                const diff = compFile.size - finalBlob.size;
+                const percentage = Math.abs(Math.round((diff / compFile.size) * 100));
+                
+                if (finalBlob.size < compFile.size) {
+                    compNewSize.textContent = `${(finalBlob.size / 1024).toFixed(1)} KB (${percentage}% smaller)`;
+                    compNewSize.className = "font-bold text-indigo-700";
+                } else {
+                    compNewSize.textContent = `${(finalBlob.size / 1024).toFixed(1)} KB (Already optimized)`;
+                    compNewSize.className = "font-bold text-amber-600";
+                }
+            }, 'image/jpeg', quality);
+        }
+
+        compRemoveFile.addEventListener('click', () => {
+            compFile = null; 
+            originalImageObj = null; 
+            compFileInput.value = '';
+            if (compressedBlobUrl) URL.revokeObjectURL(compressedBlobUrl);
+            compControlPanel.classList.add('hidden'); 
+            compDropZone.classList.remove('hidden');
+        });
+
+        compressBtn.addEventListener('click', () => {
+            if (!compFile || !compressedBlobUrl) return;
+            const a = document.createElement('a');
+            a.href = compressedBlobUrl;
+            const nameWithoutExt = compFile.name.substring(0, compFile.name.lastIndexOf('.')) || compFile.name;
+            a.download = `${nameWithoutExt}-compressed.jpg`;
+            document.body.appendChild(a); 
+            a.click(); 
+            document.body.removeChild(a);
+        });
+    </script>
+</body>
+</html>
